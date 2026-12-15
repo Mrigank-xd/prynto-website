@@ -15,9 +15,11 @@ const doto = Doto({ subsets: ["latin"], weight: "900", variable: "--font-doto" }
 const funnelDisplay = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel-display" });
 const funnelSans = Funnel_Sans({ subsets: ["latin"], variable: "--font-funnel-sans" });
 
-// Set NEXT_PUBLIC_SITE_URL to your domain (https://...) before running the
-// production build. Link previews need it.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+// Link previews need the full address. It comes from site.domain in lib/config.ts,
+// unless NEXT_PUBLIC_SITE_URL is set on the hosting account.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.NODE_ENV === "production" ? `https://${site.domain}` : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

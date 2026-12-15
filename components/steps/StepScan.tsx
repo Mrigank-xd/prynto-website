@@ -8,7 +8,7 @@ export default function StepScan() {
         <div className="mx-auto mt-3 h-9 w-20 rounded-[5px] border-2 border-[#0b1526] bg-[#0b1526]" />
         <div className="mx-auto mt-3 h-3 w-24 rounded-[3px] border-2 border-signal bg-[#0b1526]" />
         <QrCode className="mx-auto mt-5 h-[92px] w-[92px] rounded-[6px]" />
-        <p className="mt-2 text-center text-[10px] text-white">Scan to begin</p>
+        <p className="mt-2 text-center text-[10px] font-semibold">Scan me</p>
       </MiniKiosk>
       {/* The phone frame is see-through, like a camera view of the QR code. */}
       <div className="scan-phone absolute left-1/2 top-[92px] -ml-[66px] h-[190px] w-[132px] overflow-hidden rounded-[20px] border-[5px] border-white">

@@ -17,8 +17,8 @@ export function Phone({ children, className = "" }: Props) {
 
 export function MiniKiosk({ children, className = "" }: Props) {
   return (
-    <div className={`absolute left-1/2 top-6 -ml-[70px] h-[290px] w-[140px] overflow-hidden rounded-[12px] border border-[#5b6f92] bg-[#17253F] ${className}`}>
-      <p className="bg-white py-1 text-center font-heading text-[12px] font-bold">{site.name}</p>
+    <div className={`absolute left-1/2 top-6 -ml-[70px] h-[290px] w-[140px] overflow-hidden rounded-[12px] border border-[#5A606E] bg-[#E2E5E9] ${className}`}>
+      <p className="bg-ink py-1 text-center font-dot text-[17px] font-black leading-none text-signal">{site.name}</p>
       {children}
     </div>
   );

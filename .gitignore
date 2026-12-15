@@ -8,3 +8,5 @@ next-env.d.ts
 
 # Contains internal costs and margins. Never publish.
 Prynto Price Chart.pdf
+*.pdf
+*recovery-codes*

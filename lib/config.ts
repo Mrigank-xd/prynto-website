@@ -5,8 +5,8 @@ const name = "Prynto";
 
 export const site = {
   name,
-  /** Shown in the "Scan the QR" animation. */
-  domain: "prynto.in",
+  /** Your web address. Used for link previews and the "Scan the QR" animation. */
+  domain: "prynto.tech",
   title: `${name} – Self-Service Printing Kiosks in West Bengal`,
   description:
     `Scan, upload, pay with UPI and collect your prints in about a minute. ${name} is a self-service document printing kiosk in West Bengal, with files deleted automatically after printing.`,

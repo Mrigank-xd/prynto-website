@@ -23,14 +23,20 @@ const files = [
 export default function Hero() {
   return (
     // "isolate" keeps the dots (z -1) inside the hero.
-    <section data-loop-zone aria-label="Introduction" className="relative isolate overflow-hidden bg-signal pt-16">
+    // --kiosk is the kiosk's width on desktop. It shrinks with the window height, so
+    // the whole machine and the strip below it fit on the first screen.
+    <section
+      data-loop-zone
+      aria-label="Introduction"
+      className="[--kiosk:clamp(150px,min(19vw,calc((100svh-200px)/2.8)),215px)] relative isolate overflow-hidden bg-signal pt-16"
+    >
       <Halftone />
-      <div className="mx-auto grid max-w-[1440px] grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] gap-x-5 px-5 pt-10 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,19.5vw)_minmax(0,21vw)] lg:gap-x-8 lg:pt-14">
-        <div className="col-span-2 lg:col-span-1 lg:self-center lg:pb-14">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] gap-x-5 px-5 pt-10 md:px-8 lg:grid-cols-[minmax(0,1fr)_var(--kiosk)_min(21vw,300px)] lg:min-h-[min(calc(100svh-150px),860px)] lg:content-center lg:gap-x-16 lg:pt-8">
+        <div className="col-span-2 lg:col-span-1 lg:self-center">
           <h1 className="font-dot text-[clamp(3rem,16.8vw,7rem)] lg:text-[clamp(4.5rem,7.5vw,7.2rem)] font-black leading-[0.96] tracking-[-0.04em] [word-spacing:-0.28em]">
             {headline.map((line, i) => (
               <span key={line} className="print-line" style={order(i)}>
-                <span>{line} </span>
+                <span className="whitespace-nowrap">{line} </span>
                 <i aria-hidden="true" />
               </span>
             ))}
@@ -54,7 +60,7 @@ export default function Hero() {
         </div>
 
         {/* The photo has empty space on both sides, so it is drawn wider than its column. */}
-        <div className="relative mt-16 lg:mt-0">
+        <div className="relative mt-16 lg:mt-0 lg:self-center">
           <div aria-hidden="true" className="absolute inset-0 hidden lg:block">
             {files.map((file, i) => (
               <span
@@ -68,15 +74,15 @@ export default function Hero() {
           </div>
           <HeroScroll className="relative -ml-[60%] w-[220%]">
             <div aria-hidden="true" className="kiosk-shadow loop" />
-            <div className="kiosk-power">
+            <div className="kiosk-power [rotate:-5deg]">
               <div className="kiosk-float loop relative">
                 <Image
-                  src="/kiosk-front.webp"
+                  src="/prynto-kiosk.webp"
                   width={1683}
                   height={2103}
                   priority
                   sizes="(min-width: 1440px) 620px, (min-width: 1024px) 43vw, 92vw"
-                  alt={`Navy and white ${site.name} self-service printing kiosk with a touchscreen, a print collection tray and a QR code to scan`}
+                  alt={`${site.name} self-service printing kiosk with a light-up name, a large touchscreen, a paper slot and a QR code to scan`}
                   className="h-auto w-full"
                 />
                 <KioskScreen />
@@ -93,10 +99,10 @@ export default function Hero() {
       <ul className="relative mt-10 grid border-t-2 border-ink bg-signal sm:grid-cols-3 lg:mt-6">
         {stats.map((stat, i) => (
           <li key={stat.caption} className="flex items-baseline gap-4 border-ink px-5 py-4 max-sm:border-b sm:block sm:border-r-2 sm:last:border-r-0 md:px-8 lg:flex">
-            <span className="font-dot text-3xl font-black tracking-tight xl:text-4xl">
+            <span className="whitespace-nowrap font-dot text-3xl font-black tracking-tight lg:text-2xl xl:text-3xl 2xl:text-4xl">
               <CountUp text={stat.value} delay={heroStart.stats + i * stagger.cards} afterIntro />
             </span>
-            <span className="font-medium">{stat.caption}</span>
+            <span className="whitespace-nowrap font-medium lg:text-sm xl:text-base">{stat.caption}</span>
           </li>
         ))}
       </ul>

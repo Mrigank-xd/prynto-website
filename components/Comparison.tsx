@@ -6,7 +6,7 @@ import ComparisonTable from "@/components/ComparisonTable";
 import Headline from "@/components/motion/Headline";
 import Reveal from "@/components/motion/Reveal";
 import { site } from "@/lib/config";
-import kioskPhoto from "@/public/kiosk-front.webp";
+import kioskPhoto from "@/public/prynto-kiosk.webp";
 
 const BeforeAfter = dynamic(() => import("@/components/motion/BeforeAfter"), {
   loading: () => <div className="aspect-[4/3] rounded-panel bg-steel md:aspect-video" />,

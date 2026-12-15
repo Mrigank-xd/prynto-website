@@ -44,7 +44,7 @@ export default function Navbar() {
       className="on-dark fixed inset-x-0 top-0 z-40 bg-ink text-white"
     >
       <nav aria-label="Main">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-stretch justify-between pl-5 md:pl-8">
+        <div className="flex h-16 items-stretch justify-between pl-5 md:pl-8">
           <span className="flex items-center">
             <Logo />
           </span>
