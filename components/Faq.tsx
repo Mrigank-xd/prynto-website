@@ -1,25 +1,63 @@
-import { PlusIcon } from "@/components/Icons";
-import { faqs } from "@/lib/config";
+"use client";
 
-// Native <details> gives keyboard and screen reader support without JavaScript.
+import { AnimatePresence } from "framer-motion";
+import * as m from "framer-motion/m";
+import { useState } from "react";
+import { PlusIcon } from "@/components/Icons";
+import Headline from "@/components/motion/Headline";
+import { Stagger, StaggerItem } from "@/components/motion/Stagger";
+import { faqs } from "@/lib/config";
+import { duration, easeOut } from "@/lib/motion";
+
 export default function Faq() {
+  const [open, setOpen] = useState<number | null>(null);
+
   return (
-    <section id="faq" aria-labelledby="faq-title" className="section">
-      <div className="mx-auto max-w-[840px]">
-        <h2 id="faq-title" className="section-title reveal">
-          Questions, answered
+    <section id="faq" aria-labelledby="faq-title" className="section bg-page">
+      <div className="mx-auto grid max-w-[1376px] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+        <h2 id="faq-title" className="section-title lg:sticky lg:top-28 lg:self-start">
+          <Headline text="Questions, answered" />
         </h2>
-        <div className="mt-10 space-y-3">
-          {faqs.map((faq) => (
-            <details key={faq.question} className="reveal group rounded-card border border-line bg-white">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 font-heading text-lg font-semibold [&::-webkit-details-marker]:hidden">
-                {faq.question}
-                <PlusIcon className="h-5 w-5 shrink-0 text-blue transition-transform group-open:rotate-45 motion-reduce:transition-none" />
-              </summary>
-              <p className="px-5 pb-6 leading-relaxed text-muted">{faq.answer}</p>
-            </details>
-          ))}
-        </div>
+        <Stagger as="div" className="border-t-2 border-ink">
+          {faqs.map((faq, i) => {
+            const isOpen = open === i;
+            return (
+              <StaggerItem as="div" key={faq.question} className="border-b-2 border-ink">
+                <h3>
+                  <button
+                    type="button"
+                    id={`faq-${i}`}
+                    aria-expanded={isOpen}
+                    aria-controls={isOpen ? `faq-${i}-answer` : undefined}
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    className="flex w-full items-center justify-between gap-4 py-6 text-left text-xl md:text-2xl font-semibold"
+                  >
+                    {faq.question}
+                    <PlusIcon
+                      className={`h-7 w-7 shrink-0 text-accent transition-transform duration-300 motion-reduce:transition-none ${isOpen ? "rotate-45" : ""}`}
+                    />
+                  </button>
+                </h3>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <m.div
+                      id={`faq-${i}-answer`}
+                      role="region"
+                      aria-labelledby={`faq-${i}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: duration.nav, ease: easeOut }}
+                      className="overflow-hidden"
+                    >
+                      <p className="max-w-2xl pb-7 text-lg leading-relaxed text-muted">{faq.answer}</p>
+                    </m.div>
+                  )}
+                </AnimatePresence>
+              </StaggerItem>
+            );
+          })}
+        </Stagger>
       </div>
     </section>
   );

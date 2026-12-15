@@ -1,12 +1,11 @@
 import EnquiryForm from "@/components/EnquiryForm";
+import Headline from "@/components/motion/Headline";
+import Reveal from "@/components/motion/Reveal";
 import { contact } from "@/lib/config";
 
-const isPlaceholder = (value: string) => value.startsWith("[");
-
 function ContactLink({ value, href }: { value: string; href: string }) {
-  if (isPlaceholder(value)) return <>{value}</>;
   return (
-    <a href={href} className="break-words underline decoration-1 underline-offset-4 hover:text-blue">
+    <a href={href} className="break-words underline decoration-1 underline-offset-4 hover:decoration-2">
       {value}
     </a>
   );
@@ -15,33 +14,39 @@ function ContactLink({ value, href }: { value: string; href: string }) {
 export default function Contact() {
   const rows = [
     { label: "Email", value: <ContactLink value={contact.email} href={`mailto:${contact.email}`} /> },
-    {
-      label: "Phone / WhatsApp",
-      value: <ContactLink value={contact.phone} href={`https://wa.me/${contact.phone.replace(/\D/g, "")}`} />,
-    },
+    ...(contact.phone
+      ? [
+          {
+            label: "Phone / WhatsApp",
+            value: <ContactLink value={contact.phone} href={`https://wa.me/${contact.phone.replace(/\D/g, "")}`} />,
+          },
+        ]
+      : []),
     { label: "Location", value: contact.location },
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="px-4 pb-20 md:px-8 lg:pb-28">
-      <div className="reveal mx-auto grid max-w-[1240px] gap-10 rounded-panel bg-cream p-6 md:p-10 lg:grid-cols-2 lg:gap-16 lg:p-16">
+    <section id="contact" aria-labelledby="contact-title" className="section bg-signal">
+      <div className="mx-auto grid max-w-[1376px] gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
           <h2 id="contact-title" className="section-title">
-            Get in touch
+            <Headline text="Tell us where you need a kiosk" />
           </h2>
-          <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">
-            Want a kiosk on your campus, or have a question about printing? Send us a message.
+          <p className="mt-6 max-w-md text-lg font-medium leading-relaxed">
+            Want one on your campus, or have a question about printing? Send us a message.
           </p>
-          <dl className="mt-8 space-y-5">
+          <dl className="mt-10 border-t-2 border-ink">
             {rows.map((row) => (
-              <div key={row.label}>
-                <dt className="label">{row.label}</dt>
-                <dd className="mt-1 font-heading text-lg font-semibold">{row.value}</dd>
+              <div key={row.label} className="flex flex-wrap items-baseline justify-between gap-x-6 border-b-2 border-ink py-4">
+                <dt className="font-medium">{row.label}</dt>
+                <dd className="font-heading text-xl font-semibold">{row.value}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <EnquiryForm />
+        <Reveal className="rounded-panel bg-white p-6 md:p-10">
+          <EnquiryForm />
+        </Reveal>
       </div>
     </section>
   );

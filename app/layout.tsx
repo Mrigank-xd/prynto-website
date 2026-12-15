@@ -1,20 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Doto, Funnel_Display, Funnel_Sans } from "next/font/google";
+import BackToTop from "@/components/motion/BackToTop";
+import CustomCursor from "@/components/motion/CustomCursor";
+import Intro from "@/components/motion/Intro";
+import MotionProvider from "@/components/motion/MotionProvider";
+import ScrollProgress from "@/components/motion/ScrollProgress";
 import { site } from "@/lib/config";
+import { motionCssVars } from "@/lib/motion";
 import "./globals.css";
+import "./motion.css";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
-});
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// Dot-matrix letters for the biggest words, like an old printer.
+const doto = Doto({ subsets: ["latin"], weight: "900", variable: "--font-doto" });
+const funnelDisplay = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel-display" });
+const funnelSans = Funnel_Sans({ subsets: ["latin"], variable: "--font-funnel-sans" });
 
-// Set NEXT_PUBLIC_SITE_URL once you have a custom domain. On Vercel, the
-// project's production domain is used until then.
-const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || (vercelDomain ? `https://${vercelDomain}` : "http://localhost:3000");
+// Set NEXT_PUBLIC_SITE_URL to your domain (https://...) before running the
+// production build. Link previews need it.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -30,12 +33,30 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#EEF1F5" };
+export const viewport: Viewport = { themeColor: "#FF5A1F" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" data-scroll-behavior="smooth" className={`${spaceGrotesk.variable} ${inter.variable}`}>
-      <body>{children}</body>
+    // Motion code adds data attributes to <html>, hence suppressHydrationWarning.
+    <html
+      lang="en-IN"
+      data-scroll-behavior="smooth"
+      className={`${doto.variable} ${funnelDisplay.variable} ${funnelSans.variable}`}
+      style={motionCssVars}
+      suppressHydrationWarning
+    >
+      <body>
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}[data-sweep]{clip-path:none!important}"}</style>
+        </noscript>
+        <Intro />
+        <MotionProvider>
+          <ScrollProgress />
+          {children}
+          <BackToTop />
+          <CustomCursor />
+        </MotionProvider>
+      </body>
     </html>
   );
 }

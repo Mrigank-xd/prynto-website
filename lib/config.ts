@@ -1,25 +1,36 @@
 // Everything you are likely to edit lives here.
-// Values in [SQUARE BRACKETS] are placeholders: replace them before launch.
+
+/** Change the brand name here and it updates across the site. */
+const name = "Prynto";
 
 export const site = {
-  name: "Prynto",
-  title: "Prynto – Self-Service Printing Kiosks in Kolkata",
+  name,
+  /** Shown in the "Scan the QR" animation. */
+  domain: "prynto.in",
+  title: `${name} – Self-Service Printing Kiosks in West Bengal`,
   description:
-    "Scan, upload, pay with UPI and collect your prints in about a minute. Prynto is a self-service document printing kiosk in Kolkata, with files deleted automatically after printing.",
+    `Scan, upload, pay with UPI and collect your prints in about a minute. ${name} is a self-service document printing kiosk in West Bengal, with files deleted automatically after printing.`,
 };
 
 export const contact = {
-  email: "[YOUR EMAIL]",
-  phone: "[YOUR NUMBER]", // include the country code, e.g. "+91 ..."
-  location: "Kolkata, West Bengal",
+  email: "hello@prynto.tech",
+  phone: "", // leave empty to hide it. Include the country code, e.g. "+91 ..."
+  location: "West Bengal",
 };
 
-/** How many hours a pickup code stays valid, e.g. "12". */
-export const pickupCodeHours = "[HOURS]";
+/** How many hours a pickup code stays valid, e.g. "12". Empty shows a general sentence. */
+const pickupCodeHours = "";
+
+export const pickupCodeText = pickupCodeHours
+  ? `Your pickup code works for ${pickupCodeHours} hours after you pay.`
+  : "Your pickup code works for a limited time, so collect your prints soon after you pay.";
+
+/** Example code used in the animations. */
+export const demoCode = "4729";
 
 export const navLinks = [
   { label: "Product", href: "#how" },
-  { label: "Why Prynto", href: "#compare" },
+  { label: `Why ${name}`, href: "#compare" },
   { label: "Franchise", href: "#partner" },
   { label: "Pricing", href: "#pricing" },
 ];
@@ -30,36 +41,82 @@ export const stats = [
   { value: "Auto-delete", caption: "Files after printing" },
 ];
 
-export type Price = {
-  name: string;
-  detail: string;
-  /** Amount in rupees without the ₹ sign. null shows "Soon". */
-  price: string | null;
-  unit?: string;
-  highlight?: boolean;
-};
-
-export const prices: Price[] = [
-  { name: "Black & white", detail: "Notes, assignments and forms.", price: "[PRICE]", unit: "side" },
-  { name: "Colour", detail: "Slides, charts and project covers.", price: "[PRICE]", unit: "side", highlight: true },
-  { name: "Blank A4 sheet", detail: "Plain paper when you run out.", price: "[PRICE]", unit: "sheet" },
-  { name: "Photo prints", detail: "We're working on it.", price: null },
+/** The seven steps shown on the kiosk screen and in the live print-job panel. */
+export const jobSteps = [
+  { label: "Scan QR", note: "phone camera" },
+  { label: "Upload files", note: "PDF, Word, photo" },
+  { label: "Print settings", note: "copies, colour" },
+  { label: "Pay", note: "UPI" },
+  { label: "Enter OTP", note: "on the kiosk" },
+  { label: "Printing files", note: "A4" },
+  { label: "Files deleted", note: "automatic" },
 ];
+
+/** Moves across the black strip under the hero. */
+export const tickerWords = ["PDF", "DOCX", "JPG", "PNG", "A4", "Black & white", "Colour", "UPI"];
+
+/* ---------- Prices. Amounts are in rupees, without the ₹ sign. ---------- */
+
+/** One black & white page. Also used by the "Choose & pay" animation. */
+const blackAndWhitePage = "3";
+
+export type PriceRow = { name: string; detail: string; price: string; unit?: string };
+
+export const priceGroups: { title: string; rows: PriceRow[] }[] = [
+  {
+    title: "Document printing",
+    rows: [
+      { name: "Black & white", detail: "Notes, assignments, forms", price: blackAndWhitePage, unit: "page" },
+      { name: "Black & white, double-sided*", detail: "Both sides of one sheet", price: "5", unit: "sheet" },
+      { name: "Colour", detail: "Text with colour headings, charts, diagrams", price: "10", unit: "page" },
+      { name: "Colour, image-heavy", detail: "More than half the page covered: posters, full-page photos", price: "15", unit: "page" },
+      { name: "Colour, double-sided*", detail: "Both sides of one sheet", price: "18", unit: "sheet" },
+      { name: "Blank A4 sheet", detail: "For forms or rough work", price: "2", unit: "sheet" },
+    ],
+  },
+  {
+    title: "Bulk & student offers",
+    rows: [
+      { name: "Black & white, 50+ pages", detail: "In a single order", price: "2.50", unit: "page" },
+      { name: "Black & white, 100+ pages", detail: "In a single order", price: "2", unit: "page" },
+      { name: "Exam-season Notes Pack", detail: "Up to 200 black & white pages in one order", price: "399" },
+    ],
+  },
+  {
+    title: "Coming soon",
+    rows: [
+      { name: "Passport photos", detail: "8 photos on one glossy 4×6 sheet", price: "40" },
+      { name: "Photo print 4×6", detail: "Glossy photo paper", price: "15" },
+      { name: "A4 glossy photo", detail: "Glossy photo paper", price: "40" },
+      { name: "Scan to phone", detail: "A PDF of your document", price: "2", unit: "page" },
+    ],
+  },
+];
+
+export const samplePrice = Number(blackAndWhitePage);
+
+export const priceNotes = [
+  "Minimum order ₹5",
+  "Paper and ink included",
+  "Automatic refund if a print fails",
+];
+
+export const priceSmallPrint = "*Double-sided printing is available at selected kiosks. Prices may change.";
 
 export const comparison = [
-  { topic: "Waiting time", prynto: "About a minute per print job", shop: "Depends on the queue" },
-  { topic: "Opening hours", prynto: "24/7", shop: "Shop hours only" },
-  { topic: "Sending your file", prynto: "Upload from your phone browser", shop: "Pen drive, email or WhatsApp to the shop" },
-  { topic: "Privacy", prynto: "File deleted automatically after printing", shop: "A copy can stay on the shop's computer" },
-  { topic: "Payment", prynto: "UPI, with the exact total shown first", shop: "Worked out at the counter" },
-  { topic: "If something fails", prynto: "You pay only for what prints", shop: "Sort it out with the shopkeeper" },
+  { topic: "Waiting time", kiosk: "About a minute per print job", shop: "Depends on the queue" },
+  { topic: "Opening hours", kiosk: "24/7", shop: "Shop hours only" },
+  { topic: "Sending your file", kiosk: "Upload from your phone browser", shop: "Pen drive, email or WhatsApp to the shop" },
+  { topic: "Privacy", kiosk: "File deleted automatically after printing", shop: "A copy can stay on the shop's computer" },
+  { topic: "Payment", kiosk: "UPI, with the exact total shown first", shop: "Worked out at the counter" },
+  { topic: "If something fails", kiosk: "Automatic refund if a print fails", shop: "Sort it out with the shopkeeper" },
 ];
 
-export const reasons = [
-  { title: "Private by design", text: "Nobody at a counter opens your file. It is deleted automatically after printing." },
-  { title: "Prints only when you're there", text: "Nothing comes out until you enter your pickup code at the kiosk." },
-  { title: "No pen drive, no app", text: "Scan the QR code and upload from your phone browser. There is nothing to install." },
-  { title: "Pay only for what prints", text: "Choose your pages and copies, see the exact total, then pay with UPI." },
+export const reasons: { icon: "shield" | "person" | "phone" | "receipt"; title: string; text: string }[] = [
+  { icon: "shield", title: "Private by design", text: "Nobody at a counter opens your file. It is deleted automatically after printing." },
+  { icon: "person", title: "Prints only when you're there", text: "Nothing comes out until you enter your pickup code at the kiosk." },
+  { icon: "phone", title: "No pen drive, no app", text: "Scan the QR code and upload from your phone browser. There is nothing to install." },
+  { icon: "receipt", title: "Pay only for what prints", text: "Choose your pages and copies, see the exact total, then pay with UPI." },
 ];
 
 export const faqs = [
@@ -69,7 +126,11 @@ export const faqs = [
   },
   {
     question: "How long does my pickup code stay valid?",
-    answer: `Your 4-digit code works for ${pickupCodeHours} hours after you pay. Enter it on the kiosk touchscreen whenever you're ready to collect.`,
+    answer: `${pickupCodeText} Enter the 4 digits on the kiosk touchscreen when you're ready to collect.`,
+  },
+  {
+    question: "What happens if my print fails?",
+    answer: "You get an automatic refund.",
   },
   {
     question: "Is my document safe?",

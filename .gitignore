@@ -2,7 +2,9 @@ node_modules
 .next
 out
 .env*
-.vercel
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+
+# Contains internal costs and margins. Never publish.
+Paprix Price Chart.pdf

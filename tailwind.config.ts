@@ -5,22 +5,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: { DEFAULT: "#0F1B2D", card: "#182840" },
-        blue: "#1D4ED8",
-        yellow: "#FFC845",
-        cream: "#FFF4D6",
-        page: "#F6F7F9",
-        hero: "#EEF1F5",
-        line: "#E1E6EE",
-        muted: "#3B4A60",
+        ink: { DEFAULT: "#0E1016", card: "#1B1E27" }, // black surfaces
+        signal: "#FF5A1F", // the main orange. Use black text on it.
+        accent: "#B83A06", // darker orange for text on light surfaces
+        steel: "#DDE1E6",
+        page: "#EEF0F3",
+        line: "#CDD2D9",
+        muted: "#474D59",
       },
-      borderRadius: { btn: "12px", card: "16px", panel: "20px" },
+      borderRadius: { btn: "6px", card: "6px", panel: "8px" },
       fontFamily: {
-        heading: ["var(--font-space-grotesk)", "sans-serif"],
-        body: ["var(--font-inter)", "sans-serif"],
-        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+        dot: ["var(--font-doto)", "monospace"],
+        heading: ["var(--font-funnel-display)", "sans-serif"],
+        body: ["var(--font-funnel-sans)", "sans-serif"],
       },
-      boxShadow: { bar: "0 8px 30px rgba(15, 27, 45, 0.07)" },
+      listStyleType: { square: "square" },
+      boxShadow: { bar: "0 8px 30px rgba(14, 16, 22, 0.12)" },
     },
   },
   plugins: [],

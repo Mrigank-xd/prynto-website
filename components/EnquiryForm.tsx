@@ -1,31 +1,37 @@
 "use client";
 
+import * as m from "framer-motion/m";
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { audiences } from "@/lib/audiences";
+import { duration } from "@/lib/motion";
 
 type Errors = Partial<Record<"name" | "audience" | "contact", string[]>>;
 type Status = "idle" | "loading" | "success" | "error";
 
 const fieldClass =
-  "mt-2 block h-12 w-full rounded-btn border border-[#75839a] bg-white px-4 text-base text-navy aria-[invalid=true]:border-2 aria-[invalid=true]:border-[#b42318]";
+  "field-glow mt-2 block h-12 w-full rounded-btn border border-[#767C88] bg-white px-4 text-base text-ink aria-[invalid=true]:border-2 aria-[invalid=true]:border-[#b42318]";
 
 export default function EnquiryForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState("");
   const form = useRef<HTMLFormElement>(null);
-  const success = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
 
-  // Move focus to the outcome so keyboard and screen reader users notice it.
   useEffect(() => {
-    if (status === "success") success.current?.focus();
-    if (status === "error") form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
-  }, [status]);
+    if (status !== "error") return;
+    form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
+    if (reduced) return;
+    const shake = [0, -6, 6, -4, 4, 0].map((x) => ({ transform: `translateX(${x}px)` }));
+    form.current?.animate(shake, { duration: 400, easing: "ease-in-out" });
+  }, [status, reduced]);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === "loading") return;
-    const data = Object.fromEntries(new FormData(event.currentTarget));
+    const element = event.currentTarget;
+    const data = Object.fromEntries(new FormData(element));
     setStatus("loading");
     setErrors({});
     setMessage("");
@@ -37,6 +43,7 @@ export default function EnquiryForm() {
       });
       const result = await response.json();
       if (response.ok) {
+        element.reset();
         setStatus("success");
         return;
       }
@@ -46,18 +53,6 @@ export default function EnquiryForm() {
       setMessage("We couldn't send your enquiry. Check your connection and try again.");
     }
     setStatus("error");
-  }
-
-  if (status === "success") {
-    return (
-      <div ref={success} tabIndex={-1} role="status" className="self-center rounded-card bg-white p-8">
-        <p className="font-heading text-2xl font-bold">Enquiry sent</p>
-        <p className="mt-2 text-muted">Thanks for writing to us. We&apos;ll get back to you.</p>
-        <button type="button" onClick={() => setStatus("idle")} className="btn-outline mt-6">
-          Send another
-        </button>
-      </div>
-    );
   }
 
   const invalid = (name: keyof Errors) => ({
@@ -72,7 +67,7 @@ export default function EnquiryForm() {
     );
 
   return (
-    <form ref={form} onSubmit={onSubmit} noValidate className="space-y-5">
+    <form ref={form} onSubmit={onSubmit} onInput={() => status === "success" && setStatus("idle")} noValidate className="space-y-5">
       <div>
         <label htmlFor="name" className="font-medium">
           Name
@@ -104,10 +99,29 @@ export default function EnquiryForm() {
       <button
         type="submit"
         aria-disabled={status === "loading"}
-        className="btn w-full bg-navy text-white hover:bg-navy-card aria-disabled:cursor-wait sm:w-auto"
+        className={`btn-ink w-full min-w-40 text-white aria-disabled:cursor-wait sm:w-auto ${
+          status === "success" ? "!bg-[#15803d]" : ""
+        }`}
       >
-        {status === "loading" ? "Sending…" : "Send enquiry"}
+        {status === "loading" && (
+          <>
+            <span aria-hidden="true" className="spinner is-spinning h-4 w-4 rounded-full border-2 border-white/40 border-t-white" />
+            Sending…
+          </>
+        )}
+        {status === "success" && (
+          <>
+            Sent
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
+              <m.path d="m5 12.5 4.5 4.5L19 7.5" initial={{ pathLength: reduced ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: duration.base }} />
+            </svg>
+          </>
+        )}
+        {(status === "idle" || status === "error") && "Send enquiry"}
       </button>
+      <p role="status" className="font-medium empty:hidden">
+        {status === "success" && "Thanks for writing to us. We'll get back to you."}
+      </p>
       <p role="alert" className="font-medium text-[#b42318] empty:hidden">
         {message}
       </p>

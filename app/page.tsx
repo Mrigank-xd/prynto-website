@@ -7,6 +7,7 @@ import HowItWorks from "@/components/HowItWorks";
 import Navbar from "@/components/Navbar";
 import Partner from "@/components/Partner";
 import Pricing from "@/components/Pricing";
+import Ticker from "@/components/Ticker";
 import WhyPrynto from "@/components/WhyPrynto";
 
 export default function Home() {
@@ -18,11 +19,10 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <div className="hero-grid bg-hero">
-        <Navbar />
-        <Hero />
-      </div>
+      <Navbar />
+      <Hero />
       <main id="main">
+        <Ticker />
         <HowItWorks />
         <Comparison />
         <WhyPrynto />
